@@ -1,0 +1,42 @@
+@model Rotina_28_10.Models.Usuario
+
+@{
+    Layout = "_Layout";
+}
+
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<div class="container mt-5" style="max-width:450px;">
+    <h2 class="text-center mb-4">Cadastrar Novo Usuário</h2>
+
+    @if (ViewBag.Erro != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Erro</div>
+    }
+
+    <form asp-action="Registrar" method="post">
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label"></label>
+            <input asp-for="Username" class="form-control" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" type="password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Registrar</button>
+    </form>
+
+    <div class="text-center mt-3">
+        <a asp-action="Login">Já tenho uma conta</a>
+    </div>
+</div>
